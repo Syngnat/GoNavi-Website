@@ -1,7 +1,7 @@
 {
   "sponsors": {
     "apismart": {
-      "enabled": true,
+      "enabled": false,
       "weight": 0
     },
     "hualong": {
