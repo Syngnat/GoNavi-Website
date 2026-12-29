@@ -112,6 +112,7 @@
 
 .release-timeline__body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   min-width: 0;
   padding: var(--space-6) var(--space-7);
@@ -140,8 +141,10 @@
 }
 
 .release-timeline__copy {
+  min-width: 0;
   color: var(--text-secondary);
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .release-timeline__copy h1,
@@ -177,17 +180,179 @@
   margin-top: 0;
 }
 
+.release-timeline__copy blockquote {
+  margin: var(--space-3) 0;
+  padding: var(--space-2) 0 var(--space-2) var(--space-4);
+  border-left: 3px solid var(--separator);
+  color: var(--text-tertiary);
+}
+
+.release-timeline__copy hr {
+  border: 0;
+  border-top: 1px solid var(--separator);
+  margin: var(--space-5) 0;
+}
+
+.release-timeline__copy pre {
+  margin: var(--space-3) 0;
+  padding: var(--space-4);
+  background: var(--fill-f1);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
 .release-timeline__copy code {
   font-size: 0.85em;
   background: var(--fill-f1);
   padding: 1px 5px;
   border-radius: var(--radius-sm);
   color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.release-timeline__copy pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
 }
 
 .release-timeline__copy a {
   color: var(--accent-text);
   text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent-text) 35%, transparent);
+  text-underline-offset: 2px;
+}
+
+.release-timeline__copy a:hover {
+  text-decoration-color: var(--accent-text);
+}
+
+.release-timeline__copy details {
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+}
+
+.release-timeline__copy summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.release-timeline__copy details[open] summary {
+  margin-bottom: var(--space-3);
+}
+
+.release-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: var(--space-4) 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  container-type: inline-size;
+}
+
+.release-table-wrap:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+.release-timeline__copy table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--surface);
+}
+
+.release-timeline__copy > table {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.release-timeline__copy th,
+.release-timeline__copy td {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--separator);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.release-timeline__copy th {
+  background: var(--fill-f1);
+  color: var(--text-primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.release-timeline__copy td:first-child {
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+@container (max-width: 640px) {
+  .release-table-wrap table,
+  .release-table-wrap tbody,
+  .release-table-wrap tr,
+  .release-table-wrap td {
+    display: block;
+    width: 100%;
+  }
+
+  .release-table-wrap thead {
+    display: none;
+  }
+
+  .release-table-wrap tbody {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .release-table-wrap tr {
+    border: 1px solid var(--separator);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .release-table-wrap td {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    border-top: 1px solid var(--separator);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .release-table-wrap td:first-child {
+    border-top: 0;
+    background: var(--fill-f1);
+    white-space: normal;
+  }
+
+  .release-table-wrap td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--text-tertiary);
+  }
+
+  .release-table-wrap td a {
+    line-height: 1.75;
+  }
 }
 
 /* ---- Docs layout ---- */
@@ -951,7 +1116,20 @@ a.docs-pager__item:hover {
   }
 
   .release-timeline__item {
-    grid-template-columns: 24px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .release-timeline__rail {
+    display: none;
+  }
+
+  .release-timeline__body {
+    padding: var(--space-4);
+  }
+
+  .release-timeline__copy details {
+    padding: var(--space-3);
   }
 
   .docs-pager {

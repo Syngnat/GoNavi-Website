@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { fetchReleases, latestRelease } from '../../lib/releases';
 import type { Locale } from '../../lib/i18n';
-import { marked } from 'marked';
+import { renderReleaseMarkdown } from '../../lib/releaseMarkdown';
 
 export function getStaticPaths() {
   return [
@@ -28,6 +28,7 @@ const copy = {
   publishedAt: isZh ? '发布时间' : 'Published',
   assets: isZh ? '资产' : 'Assets',
   none: isZh ? '暂无资产' : 'No assets',
+  tableRegion: isZh ? '版本下载与详情表格' : 'Release download and details table',
 };
 
 let releases = [];
@@ -68,7 +69,12 @@ const formatDate = (s: string | null) => {
               <p class="release-timeline__date">{formatDate(latest.publishedAt)}</p>
             </div>
             <h2 class="release-timeline__title">{latest.name}</h2>
-            {latest.body && <div class="release-timeline__copy" set:html={marked.parse(latest.body)} />}
+            {latest.body && (
+              <div
+                class="release-timeline__copy"
+                set:html={renderReleaseMarkdown(latest.body, copy.tableRegion)}
+              />
+            )}
           </div>
         </article>
       )}
