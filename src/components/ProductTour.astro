@@ -72,9 +72,9 @@ const copy = {
         >
           <button type="button" class="tour__zoom" aria-label={`${copy.zoom}：${shot.label}`} data-tour-zoom>
             {index === 0 ? (
-              <img src={shot.image} alt={copy.shotAlt(shot)} width="1440" height="900" decoding="async" fetchpriority="high" />
+              <img src={shot.image} alt={copy.shotAlt(shot)} width="2000" height="1022" decoding="async" fetchpriority="high" />
             ) : (
-              <img data-src={shot.image} alt={copy.shotAlt(shot)} width="1440" height="900" decoding="async" />
+              <img data-src={shot.image} alt={copy.shotAlt(shot)} width="2000" height="1022" decoding="async" />
             )}
           </button>
         </div>
@@ -122,7 +122,7 @@ const copy = {
       </button>
     </div>
     <div class="lightbox__body">
-      <img class="lightbox__image" alt="" width="1440" height="900" data-lightbox-image />
+      <img class="lightbox__image" alt="" width="2000" height="1022" data-lightbox-image />
     </div>
   </dialog>
 </div>

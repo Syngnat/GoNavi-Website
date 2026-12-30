@@ -18,40 +18,32 @@ hero:
 
 tour:
   label: 产品导览
-  note: 截图里的数据来自本地测试库，连接地址、密钥和 AI 服务配置都没有出现在画面里。
+  note: 截图取自最新 dev 构建，表格内敏感数据已打码，密钥与供应商配置均为占位示例。
   shots:
     - id: editor
       label: SQL 编辑器
-      caption: 写 SQL、看结果，左侧浏览库表
-      image: /screenshots/02-query-editor.png
-    - id: workbench
-      label: 工作台
-      caption: 最近用过的连接和保存的查询
-      image: /screenshots/01-home-workbench.png
-    - id: assistant
-      label: AI 助手
-      caption: AI 能看到表结构，写出的 SQL 可以插入编辑器、直接执行或先预览
-      image: /screenshots/04-ai-assistant.png
+      caption: 多标签写 SQL、语法高亮，左侧统一管理连接与已存查询
+      image: /screenshots/02-query-editor.jpg
     - id: connect
       label: 新建连接
-      caption: 按类别找数据源，也可以直接搜
-      image: /screenshots/06-new-connection.png
-    - id: history
-      label: 执行历史
-      caption: 按状态和时间筛选执行过的 SQL，一键填回编辑器
-      image: /screenshots/08-sql-execution-history.png
-    - id: audit
-      label: SQL 审计
-      caption: 所有连接的 SQL 审计记录，默认脱敏
-      image: /screenshots/09-sql-audit.png
-    - id: tools
-      label: AI 工具
-      caption: AI 可以调用的内置工具和排查流程
-      image: /screenshots/05-ai-settings.png
-    - id: themes
-      label: 主题
-      caption: 8 套内置主题，也可以上传自己的 CSS
-      image: /screenshots/07-settings-themes.png
+      caption: 覆盖 60+ 数据源，按类别浏览或快捷键直接搜索
+      image: /screenshots/06-new-connection.jpg
+    - id: assistant
+      label: 数据表与 AI 助手
+      caption: 自动关联当前表结构，一键生成 SQL、解释表结构、给出优化建议与 Schema 分析
+      image: /screenshots/04-ai-assistant.jpg
+    - id: monitor
+      label: Redis 监控
+      caption: QPS、CPU、内存开销、命中率、持久化与主从复制实时采样
+      image: /screenshots/12-redis-monitor.jpg
+    - id: ai-settings
+      label: AI 模型配置
+      caption: 多模型供应商接入、SQL AI 自动补全、上下文窗口与安全控制
+      image: /screenshots/05-ai-settings.jpg
+    - id: settings
+      label: 设置与更新
+      caption: 多通道更新、国内镜像源测速、全局代理与数据安全设置
+      image: /screenshots/13-settings-about.jpg
 
 scorecard:
   kicker: 体积和内存
@@ -99,13 +91,13 @@ capabilities:
         - 自动带上当前库的表结构
         - 快捷指令：生成 SQL、解释、优化、评审表设计
         - 数据库密码只留在本机，不会交给 AI
-      image: /screenshots/04-ai-assistant.png
-      alt: GoNavi 的 AI 助手面板，根据表结构生成 SQL，可以插入、执行或预览
-      zoom: 2.32
-      x: 56.9
-      y: 6.7
+      image: /screenshots/04-ai-assistant.jpg
+      alt: GoNavi 数据表浏览与 AI 助手面板，自动关联表结构，支持生成 SQL、解释表结构、优化建议与 Schema 分析
+      zoom: 1.72
+      x: 41.8
+      y: 8.0
     - id: data
-      title: 结果表格
+      title: SQL 编辑器与结果表格
       summary: 表格采用虚拟滚动，结果集再大也能流畅翻看。可以直接在单元格里改数据，最后一起提交。
       points:
         - 单元格直接编辑，支持批量增删改
@@ -113,11 +105,11 @@ capabilities:
         - 大字段在弹窗里查看和编辑
         - 导出 CSV、XLSX、JSON、Markdown
         - SQL 编辑器基于 Monaco，能补全库名、表名和字段名
-      image: /screenshots/02-query-editor.png
-      alt: GoNavi 的 SQL 编辑器和结果表格
-      zoom: 1.371
-      x: 23.3
-      y: 6.1
+      image: /screenshots/02-query-editor.jpg
+      alt: GoNavi 的多标签 SQL 编辑器与左侧连接、已存查询导航树
+      zoom: 1.60
+      x: 1.5
+      y: 2.0
     - id: connect
       title: 连接与驱动
       summary: 支持 URI、SSH 隧道和代理。连接配置可以导出成 JSON，换电脑或分享给同事时直接导入。
@@ -127,25 +119,25 @@ capabilities:
         - 连接配置 JSON 导入导出
         - 不常用的数据库驱动，用到时再安装
         - 列表里没有的数据库，可以用自定义 Driver + DSN 接入
-      image: /screenshots/06-new-connection.png
-      alt: GoNavi 的新建连接窗口，数据源按类别排列，可以搜索
-      zoom: 1.895
-      x: 23.6
-      y: 7.8
+      image: /screenshots/06-new-connection.jpg
+      alt: GoNavi 的新建连接窗口，60+ 数据源按类别排列，支持搜索
+      zoom: 2.12
+      x: 26.5
+      y: 13.0
     - id: audit
-      title: 执行记录与审计
-      summary: 执行过的每条 SQL 都有记录和耗时。审计记录默认脱敏，可以设置保留多久，也能导出。
+      title: 实例监控、审计与多形态部署
+      summary: 内置 Redis 等实例实时监控面板，执行过的每条 SQL 都有耗时记录与默认脱敏审计，支持桌面端与无头 Web Server。
       points:
-        - SQL 执行日志，带耗时
-        - 审计中心：默认脱敏，可设置保留时间，可导出
-        - 除了桌面版，还有实验性的 Web Server 版，用浏览器访问
+        - 实例实时监控：QPS、CPU、内存开销、缓存命中率与网络吞吐
+        - SQL 执行日志与审计中心：默认脱敏，可设置保留时间与导出
+        - 除了桌面版，还提供纯 Go 无头 Web Server 与命令行 CLI
         - 支持 Docker、K8s、Helm、Podman 部署
-        - 自动检查更新，提供 x64 和 ARM64 安装包
-      image: /screenshots/09-sql-audit.png
-      alt: GoNavi 的 SQL 审计中心，列出各个连接的脱敏审计记录
-      zoom: 1.371
-      x: 23.6
-      y: 6.1
+        - 自动检查更新与国内镜像源测速，提供 x64 和 ARM64 安装包
+      image: /screenshots/12-redis-monitor.jpg
+      alt: GoNavi 的 Redis 实例实时监控面板，展示 QPS、CPU、内存、缓存命中率与趋势图表
+      zoom: 1.60
+      x: 19.5
+      y: 2.0
 
 agents:
   kicker: MCP

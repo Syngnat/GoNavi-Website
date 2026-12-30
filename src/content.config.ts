@@ -41,7 +41,7 @@ const site = defineCollection({
         points: z.array(z.string()),
         image: z.string(),
         alt: z.string(),
-        /** Crop of the 1440×900 screenshot: magnification, then left/top offset in % of the image. */
+        /** Crop of the 2000×1022 screenshot: magnification, then left/top offset in % of the image. */
         zoom: z.number(),
         x: z.number(),
         y: z.number(),

@@ -18,40 +18,32 @@ hero:
 
 tour:
   label: Product tour
-  note: The data in these screenshots comes from a local test database. Connection addresses, keys, and AI provider settings are not shown.
+  note: Captured from the latest dev build. Sensitive table cells are redacted, and API keys shown are placeholders.
   shots:
     - id: editor
       label: SQL editor
-      caption: Write SQL, see the results, browse tables on the left
-      image: /screenshots/02-query-editor.png
-    - id: workbench
-      label: Workbench
-      caption: Recent connections and saved queries
-      image: /screenshots/01-home-workbench.png
-    - id: assistant
-      label: AI assistant
-      caption: The AI sees your table schemas; insert, run, or preview the SQL it writes
-      image: /screenshots/04-ai-assistant.png
+      caption: Multi-tab SQL editing with syntax highlighting, connections, and saved queries on the left
+      image: /screenshots/02-query-editor.jpg
     - id: connect
       label: New connection
-      caption: Find a data source by category, or search for it
-      image: /screenshots/06-new-connection.png
-    - id: history
-      label: History
-      caption: Filter past statements by status and time, then send one back to the editor
-      image: /screenshots/08-sql-execution-history.png
-    - id: audit
-      label: SQL audit
-      caption: Audit records for every connection, redacted by default
-      image: /screenshots/09-sql-audit.png
-    - id: tools
-      label: AI tools
-      caption: The built-in tools and inspection flows the AI can call
-      image: /screenshots/05-ai-settings.png
-    - id: themes
-      label: Themes
-      caption: 8 built-in themes, or upload your own CSS
-      image: /screenshots/07-settings-themes.png
+      caption: Browse 60+ data sources by category, or jump straight to one with search
+      image: /screenshots/06-new-connection.jpg
+    - id: assistant
+      label: Data grid & AI assistant
+      caption: Schema-aware assistant alongside your table grid to draft SQL, explain schemas, and optimize queries
+      image: /screenshots/04-ai-assistant.jpg
+    - id: monitor
+      label: Redis monitor
+      caption: Live sampling of QPS, CPU, memory usage, cache hit rate, persistence, and replication
+      image: /screenshots/12-redis-monitor.jpg
+    - id: ai-settings
+      label: AI settings
+      caption: Multi-provider setup, SQL AI autocomplete, context window, and safety guardrails
+      image: /screenshots/05-ai-settings.jpg
+    - id: settings
+      label: Settings & updates
+      caption: Release channels, mirror latency checks, global proxy, and data security settings
+      image: /screenshots/13-settings-about.jpg
 
 scorecard:
   kicker: Size and memory
@@ -99,13 +91,13 @@ capabilities:
         - Sends the current table schemas along automatically
         - "Quick commands: generate SQL, explain, optimize, review a table design"
         - Database passwords stay on your machine and are never sent to the AI
-      image: /screenshots/04-ai-assistant.png
-      alt: The GoNavi AI assistant panel writing SQL from table schemas, with insert, run, and preview buttons
-      zoom: 2.32
-      x: 56.9
-      y: 6.7
+      image: /screenshots/04-ai-assistant.jpg
+      alt: The GoNavi data grid alongside the AI assistant panel with automatic table schema context
+      zoom: 1.72
+      x: 41.8
+      y: 8.0
     - id: data
-      title: Result grid
+      title: SQL editor & result grid
       summary: The grid uses virtual scrolling, so large result sets stay smooth. Edit cells in place and commit them together.
       points:
         - Edit cells directly, including batch inserts, updates, and deletes
@@ -113,11 +105,11 @@ capabilities:
         - View and edit large fields in a popup
         - Export to CSV, XLSX, JSON, or Markdown
         - A Monaco-based SQL editor that completes database, table, and column names
-      image: /screenshots/02-query-editor.png
-      alt: The GoNavi SQL editor and result grid
-      zoom: 1.371
-      x: 23.3
-      y: 6.1
+      image: /screenshots/02-query-editor.jpg
+      alt: The GoNavi multi-tab SQL editor with saved queries and connection tree
+      zoom: 1.60
+      x: 1.5
+      y: 2.0
     - id: connect
       title: Connections and drivers
       summary: URIs, SSH tunnels, and proxies are supported. Export your connections as JSON to move them to another computer or share them with teammates.
@@ -127,25 +119,25 @@ capabilities:
         - Import and export connections as JSON
         - Drivers for less common databases install only when you need them
         - Connect anything else with a custom driver and DSN
-      image: /screenshots/06-new-connection.png
-      alt: The GoNavi new connection window, with data sources grouped by category and a search box
-      zoom: 1.895
-      x: 23.6
-      y: 7.8
+      image: /screenshots/06-new-connection.jpg
+      alt: The GoNavi new connection window with 60+ data sources grouped by category and a search box
+      zoom: 2.12
+      x: 26.5
+      y: 13.0
     - id: audit
-      title: History and audit
-      summary: Every statement you run is logged with how long it took. Audit records are redacted by default, can be kept for a set time, and can be exported.
+      title: Monitoring, audit & deployment
+      summary: Real-time instance monitoring for Redis and other services, plus SQL timing logs, redacted audit trails, and headless Web Server mode.
       points:
-        - SQL execution log with timing
-        - "Audit center: redacted by default, retention settings, export"
-        - An experimental Web Server version that runs in the browser
+        - "Live instance monitoring: QPS, CPU, memory overhead, cache hit rate, and network throughput"
+        - "SQL logs and audit center: redacted by default, retention settings, export"
+        - Pure-Go headless Web Server and CLI alongside the desktop app
         - Deploy with Docker, Kubernetes, Helm, or Podman
-        - Automatic update checks; x64 and ARM64 builds
-      image: /screenshots/09-sql-audit.png
-      alt: The GoNavi SQL audit center listing redacted audit records for each connection
-      zoom: 1.371
-      x: 23.6
-      y: 6.1
+        - Automatic update checks with mirror selection; x64 and ARM64 builds
+      image: /screenshots/12-redis-monitor.jpg
+      alt: The GoNavi Redis instance monitoring dashboard showing QPS, CPU, memory, cache hit rate, and live charts
+      zoom: 1.60
+      x: 19.5
+      y: 2.0
 
 agents:
   kicker: MCP

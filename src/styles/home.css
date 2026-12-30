@@ -240,7 +240,7 @@
 
 .tour__window {
   display: grid;
-  aspect-ratio: 1440 / 900;
+  aspect-ratio: 2000 / 1022;
   overflow: hidden;
   border-radius: var(--radius-md);
   background: var(--paper);
@@ -907,7 +907,7 @@
   box-shadow: var(--shadow-md);
 }
 
-/* Each figure shows one region of a full 1440×900 screenshot: --zoom magnifies it,
+/* Each figure shows one region of a full 2000×1022 screenshot: --zoom magnifies it,
    --x / --y shift it left and up by that percentage of the image. */
 .cap__shot img {
   position: absolute;

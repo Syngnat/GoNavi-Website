@@ -57,7 +57,7 @@ const cropStyle = (item: Item) => `--zoom:${item.zoom};--x:${item.x};--y:${item.
                   {item.points.map((point) => <li>{point}</li>)}
                 </ul>
                 <figure class="cap__shot cap__shot--inline" style={cropStyle(item)}>
-                  <img src={item.image} alt={item.alt} width="1440" height="900" loading="lazy" decoding="async" />
+                  <img src={item.image} alt={item.alt} width="2000" height="1022" loading="lazy" decoding="async" />
                 </figure>
               </div>
             </div>
@@ -69,7 +69,7 @@ const cropStyle = (item: Item) => `--zoom:${item.zoom};--x:${item.x};--y:${item.
       <div class="caps__viewer" aria-hidden="true">
         {data.items.map((item, index) => (
           <figure class="cap__shot" style={cropStyle(item)} data-cap-shot data-active={index === 0 ? '' : undefined}>
-            <img src={item.image} alt="" width="1440" height="900" loading="lazy" decoding="async" />
+            <img src={item.image} alt="" width="2000" height="1022" loading="lazy" decoding="async" />
           </figure>
         ))}
       </div>
