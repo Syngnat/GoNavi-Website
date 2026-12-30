@@ -7,6 +7,10 @@
     "hualong": {
       "enabled": true,
       "weight": 1
+    },
+    "a6api": {
+      "enabled": true,
+      "weight": 2
     }
   }
 }
