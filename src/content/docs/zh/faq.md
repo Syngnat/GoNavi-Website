@@ -89,4 +89,4 @@ DataGrid 采用虚拟滚动，适合大结果集浏览；支持单元格编辑�
 
 ## 怎么反馈 Bug 或提交功能建议？
 
-可在 [GitHub Issues](https://github.com/Syngnat/GoNavi/issues) 提交，或在 GoNavi 问题反馈 QQ 群内 `@GoNavi问题反馈助手` 描述问题（建议附 GoNavi 版本、操作系统/设备、数据库类型与版本、复现步骤、实际/期望表现及脱敏报错截图）。助手会先查重已有 Issue 并整理规范草稿，确认后自动提交到 `Syngnat/GoNavi`。请勿在公开消息或截图中包含密码、私钥或 Token。
+可在 [GitHub Issues](https://github.com/Syngnat/GoNavi/issues) 提交，或在 GoNavi 问题反馈 QQ 群内 `@GoNavi问题反馈助手` 发一句话或报错截图就行（版本、系统、数据库等信息有则最好，没有也没关系）。助手会自动查重并直接帮你提交到 `Syngnat/GoNavi`，修复合入 `dev` 后还会在群里 `@` 你体验。请勿在公开消息或截图中包含密码、私钥或 Token。
